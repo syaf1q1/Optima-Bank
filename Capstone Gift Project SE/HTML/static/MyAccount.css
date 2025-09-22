@@ -1,0 +1,369 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f9f9f9;
+}
+
+/* Header */
+header {
+  background-color: #9c1c7c;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .logo {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+header .right-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+header .cart,
+header .profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Cart icon */
+.cart-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* Profile in header */
+header .profile {
+  background: #fff;
+  color: #9c1c7c;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+header .profile-pic {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Card Section */
+.profile-card {
+  background: white;
+  flex: 1;                 /* take remaining space between header & footer */
+  margin: 0;               /* remove auto center margin */
+  padding: 30px;
+  border-radius: 0;        /* remove rounded edges if you want full stretch */
+  box-shadow: none;        /* optional: remove shadow */
+  width: 100%;             /* full width */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* center content vertically */
+}
+
+.profile-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.profile-card h2 {
+  margin-bottom: 5px;
+}
+
+.profile-card p {
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.profile-info {
+  text-align: left;
+  margin-top: 20px;
+  line-height: 2;
+}
+
+/* === existing CSS from before remains === */
+
+/* Dropdown Menu */
+.profile {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.profile-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile .dropdown {
+  display: none;
+  position: absolute;
+  top: 120%; /* below profile */
+  right: 0;
+  background: #fff;
+  min-width: 180px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.profile .dropdown a,
+.profile .dropdown button {
+  display: block;
+  padding: 10px 15px;
+  text-align: left;
+  border: none;
+  background: none;
+  width: 100%;
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile .dropdown a:hover,
+.profile .dropdown button:hover {
+  background-color: #f0f0f0;
+}
+
+.logout-btn {
+  color: #b10042;
+  font-weight: bold;
+}
+
+.profile.active .dropdown {
+  display: flex;
+}
+/* General */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* Align Cart text & icon */
+.cart-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* space between text and icon */
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Dropdown hidden by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 40px; /* adjust to push below the icon */
+  right: 0;
+  background-color: #fff;
+  min-width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  padding: 10px;
+  z-index: 1000;
+}
+
+/* Show on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content p, 
+.dropdown-content a {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+}
+
+/* Notification toggle section */
+.notification-toggle {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+/* Switch styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #9c1c7c; /* Optima Bank color */
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Notification (Bell) */
+.notification {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.bell-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: transform 0.2s ease;
+}
+.bell-icon:hover {
+  transform: scale(1.1);
+}
+.profile-info b {
+  color: #000;
+}
+/* Make page take full height */
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure main content grows to push footer */
+main {
+  flex: 1;
+}
+
+/* Footer */
+footer {
+  background-color: #9c1c7c;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 14px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+footer p {
+  margin-top: 10px;
+  font-size: 13px;
+}
+/* ================= Responsive ================= */
+
+/* Tablets (≤ 992px) */
+@media (max-width: 992px) {
+  header {
+    flex-direction: row;   /* keep row layout */
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 20px;
+  }
+
+  .right-section {
+    gap: 15px;
+  }
+
+  .voucher-card {
+    max-width: 90%;
+  }
+}
+
+/* Mobile (≤ 576px) */
+@media (max-width: 576px) {
+  header {
+    flex-direction: row;   /* ✅ stays row, not stacked */
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+
+  header .logo {
+    font-size: 16px; /* smaller text */
+  }
+
+  .right-section {
+    flex-direction: row;  /* ✅ keep row */
+    gap: 10px;
+  }
+
+  header .profile {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  header .profile-pic {
+    width: 22px;
+    height: 22px;
+  }
+
+  .cart-icon {
+    width: 18px;
+    height: 18px;
+  }
+}

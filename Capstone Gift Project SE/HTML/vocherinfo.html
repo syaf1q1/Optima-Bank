@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Optima Bank - Voucher Info</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/vocherinfo.css">
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- ✅ Header -->
+    <header>
+      <div class="logo">Optima Bank</div>
+      <div class="header-right">
+        <span id="loggedInUserPoints">Balance Points: 0</span>
+<!-- Notification -->
+<div class="notification dropdown">
+  <img src="icons8-notification-96.png" alt="Bell Icon" class="icon bell-icon">
+  <div class="dropdown-content">
+    <p>No new notifications</p>
+    <p>System update at 3PM</p>
+    <p>Your order is shipped</p>
+  </div>
+</div>
+
+<!-- Cart -->
+<div class="cart dropdown">
+  <div class="cart-wrapper">
+    <span>Cart</span>
+    <img src="icons8-cart-96.png" alt="Cart Icon" class="icon cart-icon">
+  </div>
+  <div class="dropdown-content">
+    <p>Your cart is empty</p>
+    <p><a href="#">View Cart</a></p>
+  </div>
+</div>
+
+<div class="profile">
+  <div class="profile-toggle">
+    <span id="loggedInUserName">ApitWan</span>
+    <img src="download.png" alt="Profile" class="profile-pic">
+  </div>
+  <!-- FIXED: changed to dropdown-content -->
+  <div class="dropdown-content">
+    <a href="MyAccount.html">My Account</a>
+    <a href="historyreddemed.html">History</a>
+    <a href="cart.html">My Cart</a>
+    <a href="terms.html">Terms & Conditions</a>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+  </div>
+</div>
+
+      </div>
+    </header>
+
+    <!-- ✅ Main Content -->
+    <main>
+      <section class="voucher-container">
+        <div class="voucher-details" id="voucherDetails">
+          <p>Loading voucher info...</p>
+        </div>
+        <div class="voucher-img">
+          <img id="voucherImg" src="" alt="Voucher Image">
+        </div>
+      </section>
+    </main>
+
+    <!-- ✅ Footer -->
+    <footer>
+      <a href="#">Privacy policy</a> |
+      <a href="#">Terms of Service</a> |
+      <a href="#">Cookie Policy</a><br>
+      &copy; 2025 Optima Bank. All rights reserved.
+    </footer>
+
+  </div>
+
+  <!-- 🔴 Not enough points -->
+  <div id="pointsModal" class="modal">
+    <div class="modal-content error">
+      <span class="close">&times;</span>
+      <h3>❌ Not Enough Points</h3>
+      <p>Your Points Balance : <span id="modalBalance">0</span></p>
+    </div>
+  </div>
+
+  <!-- ✅ Redeem success -->
+  <div id="successModal" class="modal">
+    <div class="modal-content success">
+      <span class="close">&times;</span>
+      <h3>✅ Successfully Redeemed</h3>
+      <p>Your Points Balance : <span id="successBalance">0</span></p>
+    </div>
+  </div>
+
+  <!-- 🛒 Add-to-cart modal -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content cart-popup">
+      <span class="close">&times;</span>
+      <h3 id="cartItemName">Item Added to Cart</h3>
+      <img id="cartItemImg" src="" alt="Product" class="popup-img">
+      <p class="popup-price"><span id="cartItemPrice"></span> Points</p>
+      <p class="popup-qty">Qty: <span id="cartItemQty">1</span></p>
+      <div class="popup-actions">
+        <button id="goToCartBtn" class="btn btn-cart">Go to Cart</button>
+        <button id="continueBtn" class="btn btn-redeem">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔑 Logout -->
+  <div id="logoutModal" class="modal">
+    <div class="modal-content">
+      <h3>Are you sure want to log out ?</h3>
+      <p>You’ll need to log in again to access your account</p>
+      <div class="modal-actions">
+        <button id="confirmLogout" class="confirm-btn">Log Out</button>
+        <button id="cancelLogout" class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ External JavaScript file -->
+  <script type="module" src="java/vocherinfo.js"></script>
+</body>
+</html>

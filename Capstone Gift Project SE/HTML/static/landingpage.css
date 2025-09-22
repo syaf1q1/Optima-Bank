@@ -1,0 +1,425 @@
+/* Make footer stick to bottom */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #F4DCE6;
+}
+/* Header */
+header {
+  background: #9c1c7c;
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.point-balance {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* --- Profile Dropdown --- */
+/* Profile dropdown styles */
+.profile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.profile .dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  padding: 8px 0;
+  min-width: 160px;
+  z-index: 999;
+}
+
+.profile .dropdown a,
+.profile .dropdown button {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+}
+
+.profile .dropdown a:hover,
+.profile .dropdown button:hover {
+  background: #f0f0f0;
+}
+
+.profile.active .dropdown {
+  display: block;
+}
+
+.profile-pic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 8px;
+}
+
+
+/* Fix profile alignment */
+.profile-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* space between name and pic */
+}
+
+#loggedInUserName {
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+  white-space: nowrap; /* keep name in one line */
+}
+/* Common Icon Style */
+.icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+/* Cart */
+.cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none; /* removes underline */
+  color: white; /* keep text white */
+}
+
+
+.cart span {
+  font-size: 14px;
+  color: white;
+}
+
+.cart-icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* Modal Background */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal Box */
+.modal-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.modal-content h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+}
+
+.modal-content p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* Modal Buttons */
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.confirm-btn {
+  background: #9c1c7c;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  background: #ddd;
+  color: #333;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.confirm-btn:hover { background: #7a145f; }
+.cancel-btn:hover { background: #bbb; }
+
+
+/* General */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* Align Cart text & icon */
+.cart-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* space between text and icon */
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Dropdown hidden by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 40px; /* adjust to push below the icon */
+  right: 0;
+  background-color: #fff;
+  min-width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  padding: 10px;
+  z-index: 1000;
+}
+
+/* Show on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content p, 
+.dropdown-content a {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+}
+/* Reward Section */
+.reward-section {
+  background: #fff;
+  margin: 20px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.reward-info {
+  flex: 1;
+}
+
+.reward-info h2 {
+  margin: 0;
+  font-weight: 700;
+  color: #9c1c7c;
+}
+
+.reward-points {
+  font-size: 40px;
+  font-weight: bold;
+  color: #9c1c7c;
+  margin-top: 10px;
+}
+
+.reward-banner {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.reward-banner img {
+  width: 180px;
+  border-radius: 12px;
+}
+
+/* Promotions */
+.promotions {
+  text-align: center;
+  padding: 20px;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.brand-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.brand-name {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+}
+
+.points-btn {
+  margin-top: 8px;
+  background-color: #8a0561;
+  color: #fff;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+
+main {
+  flex: 1; /* pushes footer down */
+}
+
+
+/* Footer always at bottom */
+footer {
+  margin-top: auto;
+  background: #9c1c7c;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+footer a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ================= Responsive ================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .reward-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .reward-banner {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  header {
+    padding: 8px 12px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .header-right {
+    gap: 12px;
+  }
+
+  .profile {
+    font-size: 12px;
+  }
+
+  .profile-pic {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cart-icon, .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .reward-points {
+    font-size: 28px;
+  }
+
+  .reward-banner img {
+    width: 140px;
+  }
+
+  .promo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
