@@ -1,0 +1,241 @@
+/* Base Layout */
+body {
+  font-family: Arial, sans-serif;
+  background: #f6e9f2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;   /* Default: side by side */
+  margin: 0;
+}
+
+/* Left panel */
+.left-panel {
+  background-color: #a00068;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  color: black;
+  gap: 50px;
+}
+
+.left-content {
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.logo-bg {
+  background: url("gift project.png") no-repeat center/cover;
+  width: 100%;
+  max-width: 320px;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+}
+
+/* Right panel */
+.right-panel {
+  flex: 1;
+  background: #f6e9f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 350px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Inputs */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Password wrapper */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input[type="password"],
+.password-wrapper input[type="text"] {
+  width: 100%;
+  padding-right: 40px;
+  height: 40px;         
+  font-size: 14px;      
+  box-sizing: border-box;
+}
+
+.password-wrapper img {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+}
+
+/* Error box */
+.error-box {
+  background: #ffccd2;
+  color: #a00000;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-top: 8px;
+  text-align: left;
+}
+
+/* Google Signup Button */
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 10px 15px;
+  border: 2px solid #ccc;   /* thin border */
+  border-radius: 25px;      /* curved edges */
+  background: transparent;  /* transparent by default */
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease; /* smooth hover effect */
+}
+
+.google-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Hover / Active effect */
+.google-btn:hover,
+.google-btn:focus,
+.google-btn:active {
+  background: #fff;         /* turns white when hover/click */
+  border-color: #aaa;       /* slightly darker border */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* soft shadow */
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #800060;
+  color: #fff;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  border-radius: 25px;    
+  gap: 10px; 
+}
+
+.btn:hover {
+  background: #a00080;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.divider hr {
+  flex: 1;
+  border: none;
+  border-top: 1px solid #ccc;
+}
+
+.divider span {
+  margin: 0 10px;
+  font-size: 14px;
+  color: #666;
+}
+
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+/* Responsive Design */
+
+/* Tablets (≤ 992px) */
+@media (max-width: 992px) {
+  body {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    flex: none;
+    padding: 20px;
+    gap: 30px;
+  }
+
+  .left-content {
+    font-size: 20px;
+  }
+
+  .form-box {
+    max-width: 400px;
+  }
+}
+
+/* Mobile (≤ 576px) */
+@media (max-width: 576px) {
+  body {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    display: none; /* Hide left panel on very small screens */
+  }
+
+  .form-box {
+    width: 100%;
+    max-width: 90%;
+    padding: 15px;
+  }
+
+  .form-group input {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .btn {
+    font-size: 18px;
+    padding: 12px;
+  }
+}
